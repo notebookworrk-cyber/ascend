@@ -2,7 +2,11 @@
 
 **Your Life. Your Learning. Your Ascent.**
 
-ASCEND is a liquid-glass student operating system in a single page: Home (live clock, tasks, projects, quote), Calendar (day/week/agenda, timetable, study heatmap), AI Hub, Study (mastery from real quiz results), Notes (search, filters, editor), Focus Mode (Pomodoro timer) and Quiz.
+**Created and developed by Zoya.**
+
+ASCEND is a liquid-glass student operating system in a single page: Home (live clock, tasks, projects, quote), Calendar (day/week/agenda, timetable, study heatmap), AI Hub with a real on-device model, Study (mastery from real quiz results), Notes (search, filters, editor), Focus Mode (Pomodoro timer) and Quiz.
+
+A fresh install opens with a neutral "Welcome to ASCEND" — no default student identity. Each user sets their own name, subjects, timetable and preferences in onboarding and Settings.
 
 ## Install as an app (PWA)
 
@@ -12,19 +16,26 @@ ASCEND is a liquid-glass student operating system in a single page: Home (live c
 
 Desktop: open the site in Chrome/Edge → click the install icon in the address bar.
 
-## The AI Hub — honest note
+## The AI Hub — real local model, no demo mode
 
-The AI Hub runs **Qwen2.5-1.5B-Instruct** entirely in your browser via [WebLLM](https://github.com/mlc-ai/web-llm) — no account, no API key, no data sent to a server.
+The AI Hub runs a real model entirely in your browser via [WebLLM](https://github.com/mlc-ai/web-llm) (MLC) — no account, no API key, nothing leaves the device.
 
-- **First load downloads ~900 MB of model weights** (cached in the browser afterwards).
-- It needs **WebGPU**. On devices/browsers without WebGPU, or if the model fails to load, the app clearly switches to a **labelled demo mode** with built-in study answers — it never pretends the demo is the model.
+- **Model Manager** (Settings → AI & Models, or AI Hub): catalogue of Qwen2.5-Instruct models — 0.5B, 1.5B (recommended), 3B, 7B — with download progress, speed and ETA, pause/resume/cancel/retry, load/unload/switch, disk usage, and a health check that runs a real inference.
+- **Qwen2.5-1.5B-Instruct (default) downloads ~900 MB** on first load, cached by the browser afterwards. Other models' sizes are shown in the in-app Model Manager.
+- It needs **WebGPU**. The preflight check reports honestly whether the device supports it.
+- **There is no demo mode.** If the model is not installed, the AI Hub shows a setup state with a button to open the Model Manager. It never serves canned answers or pretends to be the model. If a load fails, it shows the error and a Retry button.
 
 ## Your data
 
-Everything is stored locally in your browser. Use **Settings → Export / Import** (JSON backup) to move your data between devices. Nothing is uploaded anywhere.
+Data lives in the browser session. Use **Settings → Your data → Export / Import** (JSON backup) to keep your work across restarts and devices. Nothing is uploaded anywhere. This is a deliberate choice for this build (static PWA, no server).
 
 ## Deploy
 
 This folder is the whole site. Push its contents to the root of a GitHub repo (e.g. `ascend`) and enable **GitHub Pages → Deploy from branch → `/ (root)`**. The app uses only relative paths, so it works from `https://<user>.github.io/ascend/`.
 
-To ship an update: bump the `CACHE` name in `sw.js` (e.g. `ascend-v2`) so installed apps pick up the new version.
+To ship an update: bump the `CACHE` name in `sw.js` (currently `ascend-v3`) so installed apps pick up the new version.
+
+## Credits
+
+- **Created and developed by Zoya.**
+- Third-party notices: WebLLM / MLC (Apache-2.0), Qwen2.5 model weights (per Alibaba's model licence), Open-Meteo weather API, Inter & JetBrains Mono fonts (OFL). No analytics, no ads, no tracking in this build.
