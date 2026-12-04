@@ -2,6 +2,18 @@
 
 All releases are dated 4 December 2026 (single-day build sprint).
 
+## v1.6 — Phase 06: visible polish redo
+
+The user looked at v1.5 and said he noticed very little change, so this pass makes the improvement visible the moment each screen opens.
+- Home now leads with Today's Plan and its Add Task button; clock and time cards moved below; empty state shrunk to one line.
+- AI Hub opens with a compact model status row — the big install panel starts collapsed behind "Model details" — and the Conversation card with its composer sits right underneath, reachable before any download; quick actions, suggestions and files moved below it; NOVA orb smaller.
+- Calendar gains a working Today button and a much clearer selected-day ring.
+- Study empty state reads "No mastery data yet" with a real Add Subject action; the Recommended card stays hidden until there is real data.
+- Notes shows a live note count under the title and a second "Ask NOVA to draft" action in its empty state.
+- Across all screens: secondary text brighter, headings solid white with a marker dot, denser spacing, active bottom-nav tab has a clear ring.
+- Everything preserved: shell/safe-area contract, local day-key calendar fix, Zoya credit, neutral first-run, no demo mode, real local Qwen model only.
+- Blocked (unchanged): on-device WebGPU download/inference and physical Android keyboard behaviour.
+
 ## v1.5 — Phase 05: final mobile experience polish
 
 - Shared mobile shell: one layout contract — CSS tokens for nav height and safe-area insets drive page bottom clearance, floating nav, quick-add FAB/menu, toast and sheet padding (dvh-aware). Content scrolls fully clear of the navigation on every screen; the FAB steps aside when the keyboard opens and the focused field scrolls into view.

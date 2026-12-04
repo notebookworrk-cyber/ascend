@@ -1,5 +1,5 @@
 /* ASCEND service worker — bump CACHE on every release so updates reach users. */
-const CACHE = "ascend-v4";
+const CACHE = "ascend-v5";
 const ASSETS = [
   "./",
   "./index.html",
