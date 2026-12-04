@@ -44,6 +44,22 @@ Evidence is the builder's reported verification (source grep + Node execution); 
 - Live WebGPU model inference on a physical device (no WebGPU in the build sandbox).
 - Physical-device keyboard/gesture behaviour (no live keyboard in the sandbox).
 
+# Phase 06 redo (4 December 2026) — visible on first open
+
+The user said v1.5 showed very little visible change, so this pass re-did the polish for first-glance impact.
+
+| Item | Status | Evidence |
+|---|---|---|
+| Home leads with Today's Plan + Add Task button; clock and time cards moved below; empty state shrunk to one line | Verified | Home markup confirmed plan-first with valid nesting |
+| AI Hub opens with a compact model status row; big install panel starts collapsed behind "Model details"; Conversation card + composer right underneath, reachable before any download; quick actions, suggestions and files below; NOVA orb smaller | Verified | Section order confirmed: model status → Conversation → quickGrid → suggestions → files; model toggle initial collapsed state synced with JS |
+| Calendar gains a working Today button and a much clearer selected-day ring | Verified | Source |
+| Study empty state "No mastery data yet" with a real Add Subject action; Recommended card hidden until real data exists | Verified | Source |
+| Notes shows a live note count under the title; second "Ask NOVA to draft" action in its empty state | Verified | Source |
+| Across all screens: brighter secondary text, solid white headings with a marker dot, denser spacing, active bottom-nav tab has a clear ring | Verified | Source |
+| All touched element IDs unique (chatBox, modelBody, taskList, overallPct, recCard, studyEmpty, btnCalToday, noteCountLine, etc.) | Verified | Grep: each appears exactly once |
+| All 9 inline scripts pass node --check | Verified | Node check |
+| Blocked (unchanged): on-device WebGPU download/inference; physical Android keyboard behaviour | Blocked | Sandbox has no WebGPU / live keyboard |
+
 ## Remaining limitations (carried from earlier phases)
 
 - Data is session-based; JSON export/import is the backup (deliberate choice for this static PWA).
